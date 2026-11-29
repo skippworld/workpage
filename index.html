@@ -949,6 +949,15 @@ html.lock .bgml{display:none}
 .bgml small{color:rgba(255,255,255,.55)}
 .bgml .bl-now{color:#fff}
 @media screen and (max-width:860px),screen and (orientation:portrait){html.bgmon .cue{opacity:0!important;transition:opacity .3s}}
+.bl-now,.bc-now,.bc-next,.bc-list li:not(.sec){font-style:italic}
+.bl-now,.bc-now{padding-right:.15em}
+/* 가사 띠 위 전광판 */
+.bgml .mq{display:block;width:min(300px,100%);overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 22%,#000 92%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 22%,#000 92%,transparent 100%)}
+.bgml .mq-in{display:inline-flex;white-space:nowrap;animation:mq 16s linear infinite}
+.bgml .mq-in>span{flex:none;padding-right:2.5em;font-size:11px;font-weight:700;color:rgba(255,255,255,.6)}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.bgml .mq-in{animation:none}}
+@media screen and (max-width:860px),screen and (orientation:portrait){.bgml .mq{width:min(220px,100%)}.bgml .mq-in>span{font-size:10px}}
 
 #lb{position:fixed;inset:0;z-index:90;background:rgba(8,7,6,.96);display:none;overflow:auto}
 #lb.open{display:block}
@@ -1108,8 +1117,8 @@ html.lock .bgml{display:none}
 <i id="prog" aria-hidden="true"></i>
 <main id="main"></main>
 <button id="totop" class="totop" type="button" aria-label="맨 위로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button>
-<button id="bgml" class="bgml" type="button" aria-label="가사 전체 보기"><small>Under the Surface · Suno AI를 활용해 만든 BGM</small><span class="bl-now">♪</span></button>
-<div id="bgmc" class="bgmc" role="region" aria-label="배경음악 정보"><div class="bc-h"><div><b>Under the Surface</b><small>Suno AI를 활용해 만든 BGM입니다.</small></div><button type="button" class="bc-x" aria-label="가사 카드 닫기">×</button></div><div class="bc-sync" aria-live="polite"><p class="bc-now">♪</p><p class="bc-next"></p></div><ul class="bc-list"></ul><button type="button" class="bc-more" aria-expanded="false">가사 전체</button></div>
+<button id="bgml" class="bgml" type="button" aria-label="가사 전체 보기"><span class="mq" aria-label="SUNO AI를 활용하여 만든 노래, Skippworld - Under The Surface"><span class="mq-in" aria-hidden="true"><span>(*SUNO AI를 활용하여 만든 노래) Skippworld - Under The Surface</span><span>(*SUNO AI를 활용하여 만든 노래) Skippworld - Under The Surface</span></span></span><span class="bl-now">♪</span></button>
+<div id="bgmc" class="bgmc" role="region" aria-label="배경음악 정보"><div class="bc-h"><div><b>Skippworld - Under The Surface</b><small>*SUNO AI를 활용하여 만든 노래</small></div><button type="button" class="bc-x" aria-label="가사 카드 닫기">×</button></div><div class="bc-sync" aria-live="polite"><p class="bc-now">♪</p><p class="bc-next"></p></div><ul class="bc-list"></ul><button type="button" class="bc-more" aria-expanded="false">가사 전체</button></div>
 <button id="bgm" class="bgm" type="button" aria-label="배경음악 켜기" aria-pressed="false" title="배경음악"><svg class="nt" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
 <button id="auto" class="auto" type="button" aria-label="포트폴리오 자동 재생"><span class="ai"><span class="ring"></span><svg class="pl0" viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg><svg class="pz" viewBox="0 0 10 12"><path d="M0 0h3.5v12H0zM6.5 0H10v12H6.5z"/></svg></span><span class="al">자동 재생</span></button>
 <div id="gal" role="dialog" aria-modal="true" aria-label="작업 모아보기"></div>
@@ -1697,6 +1706,7 @@ const inScenes=dir=>{ const T=ST(), L=T[T.length-1], y=scrollY; return dir>0? y<
 if(!COARSE){
   addEventListener('wheel',e=>{
     if(galOpen||lb.classList.contains('open')||e.ctrlKey) return;
+    if(e.target.closest&&e.target.closest('#bgmc')) return;
     const dir=Math.sign(e.deltaY); if(!dir) return;
     // 새 동작 판별: 잠깐 멈췄다 다시 밀었거나, 관성(점점 약해지는 값) 중에 다시 세게 밀었을 때
     const now=performance.now(), mag=Math.abs(e.deltaY);
@@ -1713,7 +1723,7 @@ if(!COARSE){
   });
 }
 // 사용자가 직접 움직이면 자동 재생 멈춤 (버튼 자체는 제외)
-const userMove=e=>{ if(autoOn&&!(e.target&&e.target.closest&&e.target.closest('#auto,#bgm'))) stopAuto(); };
+const userMove=e=>{ if(autoOn&&!(e.target&&e.target.closest&&e.target.closest('#auto,#bgm,#bgml,#bgmc'))) stopAuto(); };
 addEventListener('wheel',userMove,{passive:true});
 addEventListener('touchstart',userMove,{passive:true});
 addEventListener('keydown',e=>{ if(['ArrowDown','ArrowUp','PageDown','PageUp',' ','Home','End'].includes(e.key)) userMove(e); });
@@ -1743,7 +1753,7 @@ const TT=$('#totop');
 TT.addEventListener('click',()=>{ stopAuto(); scrollTo({top:0,behavior:reduce?'auto':'smooth'}); });
 addEventListener('scroll',()=>TT.classList.toggle('show',scrollY>innerHeight*.8),{passive:true});
 
-const LYR=[["Hook", ["Under the surface, under the surface", "아무도 몰랐던 결을 따라가", "Bring it to the light, make it worth it", "흐린 그림 위로 색이 번져가", "Under the surface, under the surface", "아무도 몰랐던 결을 따라가", "Bring it to the light, make it worth it", "흐린 그림 위로 색이 번져가"]], ["Verse 1", ["어린 날 차가운 floor 위에서 찾은 rhythm", "박수 전에 오는 침묵, 그건 매일 치른 시험", "That's where I learned it, never from a page", "관객의 숨이 멈출 때, 그게 나의 stage", "작은 방 불 꺼진 밤, 화면 하나 켜 놓고", "Nobody showed me how, 혼자 밤을 새워 놓고", "Every cut, every layer, 손에 익을 때까지 배웠지", "또 다른 꿈의 시작, 방 한 칸에서 켜졌지", "이젠 카메라 뒤로, 빛의 반대편으로", "Now I'm the one who makes the spotlight glow"]], ["Hook", ["Under the surface, under the surface", "아무도 몰랐던 결을 따라가", "Bring it to the light, make it worth it", "흐린 그림 위로 색이 번져가", "Under the surface, under the surface", "아무도 몰랐던 결을 따라가", "Bring it to the light, make it worth it", "흐린 그림 위로 색이 번져가"]], ["Verse 2", ["무대를 내려와 낯선 동네마다 짐을 풀었지", "Different streets, different names, 그래도 같은 길이지", "다들 안 된다던 곳, 아무도 안 보던 corner", "난 거기서 멈춰 섰어, 그 안에 숨은 color", "카메라 앞에선 굳어 있던 얼굴들", "One small spark, 웃음이 번지던 그 순간들", "혼자 밤새던 그 방, 이젠 문이 열려 있어", "Not alone anymore, 나란히 선 crew가 있어", "Still that kid on the cold floor, 심장은 그대로야", "꿈의 모양만 바뀌었지, 이번엔 비추는 쪽이야"]], ["Bridge", ["소리 없는 곳에도 리듬은 흐르고", "빛이 없는 곳에도 색은 숨 쉬고", "Different worlds, same current underneath", "I hold my breath and let the silence breathe", "물 아래 잠든 빛, 아무도 모르게", "난 손을 뻗어 수면 위로, 조용하게"]], ["Hook", ["Under the surface, under the surface", "아무도 몰랐던 결을 따라가", "Bring it to the light, make it worth it", "흐린 그림 위로 색이 번져가", "Under the surface, under the surface", "아무도 몰랐던 결을 따라가", "Bring it to the light, make it worth it", "흐린 그림 위로 색이 번져가"]], ["Outro", ["Under the surface", "아무도 몰랐던 결을 따라가", "Bring it to the light", "흐린 그림 위로 색이 번져가"]]];
+const LYR=[["Hook", ["Under the surface, under the surface", "아무도 몰랐던 결을 따라가", "Bring it to the light, make it worth it", "흐린 그림 위로 색이 번져가", "Under the surface, under the surface", "아무도 몰랐던 결을 따라가", "Bring it to the light, make it worth it", "흐린 그림 위로 색이 번져가"]], ["Verse 1", ["어린 날 차가운 floor 위에서 찾은 rhythm", "박수 전에 오는 침묵, 그건 매일 치른 시험", "That's where I learned it, never from a page", "관객의 숨이 멈출 때, 그게 나의 stage", "작은 방 불 꺼진 밤, 화면 하나 켜 놓고", "Nobody showed me how, 혼자 밤을 새워 놓고", "Every cut, every layer, 손에 익을 때까지 배웠지", "또 다른 꿈의 시작, 방 한 칸에서 켜졌지", "이젠 카메라 뒤로, 빛의 반대편으로", "Now I'm the one who makes the spotlight glow"]], ["Hook", ["Under the surface, under the surface", "아무도 몰랐던 결을 따라가", "Bring it to the light, make it worth it", "흐린 그림 위로 색이 번져가", "Under the surface, under the surface", "아무도 몰랐던 결을 따라가", "Bring it to the light, make it worth it", "흐린 그림 위로 색이 번져가"]], ["Verse 2", ["무대를 내려와 낯선 동네마다 짐을 풀었지", "Different streets, different names, 그래도 같은 길이지", "다들 안 된다던 곳, 아무도 안 보던 corner", "난 거기서 멈춰 섰어, 그 안에 숨은 color", "카메라 앞에선 굳어 있던 얼굴들", "One small spark, 웃음이 번지던 그 순간들", "혼자 밤새던 그 방, 이젠 문이 열려 있어", "Not alone anymore, 나란히 선 crew가 있어", "Still that kid on the cold floor, 심장은 그대로야", "꿈의 모양만 바뀌었지, 이번엔 비추는 쪽이야"]], ["Bridge", ["소리 없는 곳에도 리듬은 흐르고", "빛이 없는 곳에도 색은 숨 쉬고", "Different worlds, same current underneath", "I hold my breath and let the silence breathe", "물 아래 잠든 빛, 아무도 모르게", "난 손을 뻗어 수면 위로, 조용하게"]], ["Hook", ["Under the surface, under the surface", "아무도 몰랐던 결을 따라가", "Bring it to the light, make it worth it", "흐린 그림 위로 색이 번져가", "Under the surface, under the surface", "아무도 몰랐던 결을 따라가", "Bring it to the light, make it worth it", "흐린 그림 위로 색이 번져가"]], ["Outro", ["Under the surface (Under the surface)", "아무도 몰랐던 결을 따라가", "Bring it to the light", "흐린 그림 위로 색이 번져가"]]];
 /* ── 배경음악 + 가사 카드 ── */
 (()=>{ const B=$('#bgm'), A=$('#auto'), C=$('#bgmc'), S=$('#bgml'); if(!B) return;
   let au=null, on=false, fr=0, lrc=null, cur=-1;
@@ -1759,14 +1769,20 @@ const LYR=[["Hook", ["Under the surface, under the surface", "아무도 몰랐�
     let k=-1, seen=0; for(let j=0;j<flat.length;j++){ if(flat[j]===lrc[i][1]){ const n=lrc.slice(0,i).filter(x=>x[1]===lrc[i][1]).length; if(seen===n){ k=j; break; } seen++; } }
     if(k>=0){ rows[k].classList.add('cur'); if(C.classList.contains('open')) rows[k].scrollIntoView({block:'center',behavior:'smooth'}); } };
   const tick=()=>{ if(!lrc||!au) return; const t=au.currentTime; let i=-1; for(let j=0;j<lrc.length;j++){ if(lrc[j][0]<=t+.15) i=j; else break; } showLine(i); };
-  const fade=(to,done)=>{ cancelAnimationFrame(fr); const from=au.volume, t0=performance.now(), d=900;
-    const step=t=>{ const k=Math.min(1,(t-t0)/d); au.volume=Math.max(0,Math.min(1,from+(to-from)*k)); if(k<1) fr=requestAnimationFrame(step); else if(done) done(); }; fr=requestAnimationFrame(step); };
+  let ctx=null, gain=null;
+  // iOS 사파리는 audio.volume을 바꿀 수 없어서, 가능하면 Web Audio의 gain으로 소리 크기를 조절
+  const vol=v=>{ if(gain) gain.gain.value=v; else au.volume=v; };
+  const getVol=()=>gain?gain.gain.value:au.volume;
+  const fade=(to,done)=>{ cancelAnimationFrame(fr); const from=getVol(), t0=performance.now(), d=900;
+    const step=t=>{ const k=Math.min(1,(t-t0)/d); vol(Math.max(0,Math.min(1,from+(to-from)*k))); if(k<1) fr=requestAnimationFrame(step); else if(done) done(); }; fr=requestAnimationFrame(step); };
   const set=v=>{ on=v; B.classList.toggle('on',v); B.setAttribute('aria-pressed',v); B.setAttribute('aria-label',v?'배경음악 끄기':'배경음악 켜기'); S.classList.toggle('show',v); document.documentElement.classList.toggle('bgmon',v); if(!v) C.classList.remove('show','open'); };
   B.addEventListener('click',()=>{
-    if(!au){ au=new Audio('music/surface.mp3'); au.loop=true; au.volume=0; au.preload='auto';
-      au.addEventListener('timeupdate',tick); au.addEventListener('seeked',()=>{ cur=-2; tick(); });
+    if(!au){ au=new Audio('music/surface.mp3'); au.loop=true; au.preload='auto'; au.setAttribute('playsinline','');
+      try{ const AC=window.AudioContext||window.webkitAudioContext; if(AC){ ctx=new AC(); gain=ctx.createGain(); gain.gain.value=0; ctx.createMediaElementSource(au).connect(gain).connect(ctx.destination); } }catch(_){ ctx=null; gain=null; }
+      vol(0);
+      au.addEventListener('timeupdate',tick); au.addEventListener('ended',()=>{ au.currentTime=0; au.play().catch(()=>{}); }); au.addEventListener('seeked',()=>{ cur=-2; tick(); });
       au.addEventListener('error',()=>{ set(false); B.classList.add('err'); setTimeout(()=>B.classList.remove('err'),1600); }); }
-    if(!on){ au.play().then(()=>{ set(true); fade(.3); }).catch(()=>set(false)); }
+    if(!on){ if(ctx&&ctx.state==='suspended') ctx.resume(); au.play().then(()=>{ set(true); fade(.3); }).catch(()=>set(false)); }
     else { set(false); fade(0,()=>au.pause()); }
   });
   $('.bc-x',C).addEventListener('click',()=>C.classList.remove('show','open'));
