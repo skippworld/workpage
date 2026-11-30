@@ -644,7 +644,7 @@ p,li,dd,span{text-wrap:pretty}
 .pp.gp .pww{height:760px}
 .card .cr{text-wrap:balance}
 
-/* 그 외 작업: 배턴터치와 크몽 이미지 묶음의 위아래를 맞춤 */
+/* 그 외 작업: 배턴터치와 SKWS 이미지 묶음의 위아래를 맞춤 */
 .etc-g article{display:flex;flex-direction:column}
 .eal{grid-template-rows:1fr 1fr;flex:1;max-height:var(--eh,464px)}
 .eal .m{aspect-ratio:auto;height:100%}
@@ -736,6 +736,55 @@ p,li,dd,span{text-wrap:pretty}
 .cv4-me{font-size:40px;font-weight:700}.cv4-me b{font-size:1.4em;font-weight:800}
 .cv4-big u{padding-right:.08em;margin-right:-.08em}
 
+/* 인사 + 프로필 한 장 */
+.hp{display:grid;grid-template-columns:440px 1fr;gap:80px;padding:0 110px 0 0}
+.hp-l{display:flex;flex-direction:column;height:1080px;background:#f3efe9}
+.hp-photo{height:610px;flex:none}
+.hp-photo img{object-position:50% 25%}
+.hp-id{padding:40px 44px 0}
+.hp-id h3{font-size:56px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.hp-id h3 small{font-size:.32em;color:var(--mute);letter-spacing:.06em;font-weight:600}
+.hp-id .pf-r{font-size:19px;margin-top:10px}
+.hp-id .pf-c{margin-top:24px;gap:6px}
+.hp-id .pf-c>div{grid-template-columns:86px 1fr}
+.hp-id .pf-c dt{font-size:15px}
+.hp-id .pf-c dd{font-size:18px}
+.hp-r{padding:84px 0 100px;display:flex;flex-direction:column;min-width:0}
+.hp-r h2{font-size:54px;margin-top:8px;line-height:1.18}
+.hp-r .lead{font-size:19px;line-height:1.6;margin-top:16px;max-width:1150px}
+.hp-rows{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:28px}
+.hp-rows>div{border-top:2px solid var(--ink);padding-top:14px}
+.hp-rows b{display:block;font-size:23px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.hp-rows span:not(.chips){display:block;font-size:16px;line-height:1.55;color:var(--mute);margin-top:8px}
+.hp-rows .chips{gap:6px;margin-top:10px}
+.hp-rows .chips span{font-size:13px;padding:2px 10px}
+.hp-b{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;margin-top:30px}
+.hp-h{font-size:16px;font-weight:800;color:var(--o);border-top:2px solid var(--ink);padding-top:10px}
+.hp-car ol{list-style:none;margin-top:2px}
+.hp-car li{display:grid;grid-template-columns:170px 150px 1fr;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.hp-car .cp{font-size:15px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
+.hp-car li.now .cp{color:var(--o)}
+.hp-car b{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.hp-car .cr{font-size:15px;font-weight:600}
+.hp-car .fl{font-style:normal;font-size:12px;font-weight:700;border:1.5px solid var(--ink);border-radius:7px;padding:1px 7px;margin-left:8px;white-space:nowrap}
+.hp-d{display:flex;flex-direction:column;gap:12px;border-top:2px solid var(--ink);padding-top:10px}
+.hp-d>div{display:grid;grid-template-columns:56px 1fr;gap:10px}
+.hp-d dt{font-size:16px;font-weight:800;color:var(--o)}
+.hp-d dd{font-size:15px;line-height:1.55}
+.hp .pfoot{left:520px}
+.hp-r .lead{font-size:20px}
+.hp-rows span:not(.chips){font-size:17px}
+.hp-car li{padding:13px 0}
+.hp-car .cp,.hp-car .cr{font-size:16px}
+.hp-car b{font-size:20px}
+.hp-d{gap:16px}
+.hp-d dd{font-size:16px}
+.hp-b{grid-template-columns:1fr 1.25fr}.hp-d{order:-1}
+.hp-b{grid-template-columns:1fr 1fr}.hp-car li{grid-template-columns:150px 130px 1fr}
+.hp-car li{grid-template-columns:148px 128px 1fr;gap:10px}.hp-car .cp{white-space:nowrap;font-size:15px}.hp-car .cr{font-size:15px}
+.hp-car li{grid-template-columns:158px 136px 1fr}
+.hp-d{gap:14px}.hp-d>div{display:block}.hp-d dt{margin-bottom:4px}.hp-d dd{line-height:1.6}
+
 </style>
 </head>
 <body>
@@ -785,7 +834,7 @@ const GAL={
   {l:'WBC 숏폼',s:'국가대표 선발전',items:WBC},
   {links:[['영상 전체 보기',plu('PLxytJQTYF-QXssEpcK6V-ncxsGfNmdlJy')]]}],
  batontouch:[{l:'체대입시생의 꿈',s:'브랜드 다큐 6편',items:BATON}],
- kmong:[{l:'앨범 커버',s:'20장',items:Array.from({length:20},(_,i)=>({img:`image/album${i+1}.jpg`,r:'1/1',zoom:1,fit:1}))},{links:[['크몽 포트폴리오','https://kmong.com/@SKIPPWORKS/portfolios']]}],
+ kmong:[{l:'앨범 커버',s:'20장',items:Array.from({length:20},(_,i)=>({img:`image/album${i+1}.jpg`,r:'1/1',zoom:1,fit:1}))},{links:[['SKWS 포트폴리오 (크몽)','https://kmong.com/@SKIPPWORKS/portfolios']]}],
  blackbeast:[
   {l:'룩북',s:'룩북 아트워크 3장',items:[1,2,3].map(n=>({img:`spot/vlackveast${n}.jpg`,t:`룩북 아트워크 #${n}`,r:'800/1200',url:'https://www.musinsa.com/content/mz/100102'}))},
   {l:'상세페이지',s:'누르면 전체 보기',items:tall('vv',6,'상세페이지')},
@@ -819,7 +868,7 @@ const BR=[
  {id:'batontouch',n:'배턴터치',what:'체육대학 입시 교육업',m:'영상 PD, 2019.06 – 2019.09',th:'t-dark',rt:'t-black',cls:'sp-map',
   x:'체대입시생의 꿈을 다큐로.',st:[['5개 도시','직접 돌며 촬영'],['1인','기획, 촬영, 편집, 음악'],['100%','제작 기여도']],
   r:`<div class="fill ytcover" data-yt="R-TXIL2F4FA">${src('유튜브 영상 (자동 재생, 음소거)','실기능력평가 현장스케치')}<div class="ytf"><img src="${yt('R-TXIL2F4FA')}" alt="" onerror="this.remove()"></div></div><div class="kmap over">${koreaSvg()}</div>`, cover:yt('Afy54zR10uY'), cv:'유튜브 썸네일'},
- {id:'kmong',n:'크몽',sub:'(SKWS, 앨범아트 디자이너)',what:'앨범커버 아트 디자인',m:'프리랜서, 2022.08 – 2026.07',th:'t-paper',rt:'t-black',
+ {id:'kmong',n:'SKWS',short:'SKWS',sub:'(개인 브랜드)',what:'앨범커버 아트 디자인',m:'크몽 플랫폼 앨범아트 디자이너, 2022.08 – 2026.07',th:'t-paper',rt:'t-black',
   x:'들리는 음악을 보이는 커버로.',st:[['4.9<u>★</u>','평균 별점, 5점 만점'],['모든 장르','트로트부터 힙합까지'],['50+ 작품','컨셉 기획부터 완성까지']],
   r:`<div class="mos">${src('image/album1.jpg ~ album9.jpg','앨범 커버 9장')}${Array.from({length:9},(_,i)=>img(`image/album${i+1}.jpg`)).join('')}</div>`, cover:'image/album1.jpg'},
  {id:'blackbeast',n:'블랙비스트',what:'데님 전문 패션 브랜드',m:'비주얼 디렉터, 2022.08 – 2023.05',th:'t-black',rt:'t-black',
@@ -901,7 +950,7 @@ function brandGalleries(id){
   if(id==='arun') gpage('에이런컴퍼니','작업 모음','WBC 국가대표 선발전 숏폼 19편, 홍보영상과 백월 미디어아트',
     cols([...galSec('arun',0),...galSec('arun',1)],4)+cols(galSec('arun',2),12)+plinks(galLinks('arun')));
   if(id==='batontouch') gpage('배턴터치','체대입시생의 꿈','전국 5개 도시 브랜드 다큐 6편',cols(galSec('batontouch',0),3));
-  if(id==='kmong') gpage('크몽','앨범 커버','트로트부터 힙합까지',cols(galSec('kmong',0),7)+plinks(galLinks('kmong')));
+  if(id==='kmong') gpage('SKWS','크몽 플랫폼 앨범 커버','트로트부터 힙합까지',cols(galSec('kmong',0),7)+plinks(galLinks('kmong')));
   if(id==='blackbeast'){
     const lb=galSec('blackbeast',0), det=galSec('blackbeast',1);
     gpage('블랙비스트','룩북 아트워크','브랜드 룩북 아트워크 3장',`<div class="plb3">${lb.map(x=>pItem(x)).join('')}</div>`);
@@ -951,7 +1000,7 @@ const IND=[
  ['문화예술','에이런컴퍼니',picFit('logo/arc.jpg','에이런컴퍼니'),'WBC 국가대표 선발전<br>3년 연속 총괄과 객석 매진','arun'],
  ['체대입시 교육','체대친구들',picFit('logo/cdf.jpg','체대친구들'),'유튜브 17,000 → 33,000<br>센터 오픈, 특강 20회 매진','cdf'],
  ['체대입시 교육','배턴터치',ytPic('WUALzMa3ZZ8'),'전국 5개 도시 브랜드 다큐 6편<br>기획부터 편집까지 1인 제작','batontouch'],
- ['음악','크몽 (SKWS)',picFit('logo/kmong.jpg','크몽 SKWS'),'앨범 커버 50+ 작품<br>평균 별점 4.9','kmong'],
+ ['음악','SKWS',picFit('logo/kmong.jpg','SKWS 로고'),'앨범 커버 50+ 작품<br>평균 별점 4.9','kmong'],
  ['부동산 경매','마이옥션',picFit('logo/myauction.jpg','마이옥션 로고'),'유튜브 1,800 → 26,000+<br>인스타 팔로워 6,300+','myauction'],
 ];
 
@@ -966,7 +1015,7 @@ const DAYS=[['30일','진단','채널의 데이터와 제작 흐름, 팀의 역�
 
 const YTG={myauction:['MiJYm5g2HaY','POEzKz_Dp6Y','n7oe8HwXLpA','RuoOPgJsgjI','6O_sobj1HNc','ZNoeu5VYxa8'],cdf:['9m2aFWBfEMw','tvw-8xtJ1ME','tcVeKEPXrtk','oBKIJuey7ck']};
 const ytGrid=(ids,c,cls='')=>media('유튜브 썸네일',`<span class="ytg ${cls}" style="--c:${c}">${ids.map(id=>`<span>${ytImg(id)}</span>`).join('')}</span>`);
-const brandCover=b=>b.id==='myauction'?pic('logo/myauction.jpg','마이옥션'):b.id==='cdf'?picFit('logo/cdf.jpg','체대친구들'):b.id==='arun'?picFit('logo/arc.jpg','에이런컴퍼니'):b.id==='williwo'?picFit('logo/ww.jpg','윌리워스튜디오'):b.id==='blackbeast'?picFit('logo/vlackveast.png','블랙비스트 나이트 라이딩'):b.id==='myauction'?ytGrid(YTG.myauction,3):b.id==='cdf'?ytGrid(YTG.cdf,2):b.id==='kmong'?picFit('logo/kmong.jpg','크몽 SKWS'):b.id==='myauction'?ytPic('lHm_fDfUPi8'):b.id==='cdf'?still('video/cdf.mp4',1.5):b.id==='batontouch'?ytPic('WUALzMa3ZZ8'):b.id==='arun'?ytPic('8fNJkbhj0B0'):pic(b.cover);
+const brandCover=b=>b.id==='myauction'?pic('logo/myauction.jpg','마이옥션'):b.id==='cdf'?picFit('logo/cdf.jpg','체대친구들'):b.id==='arun'?picFit('logo/arc.jpg','에이런컴퍼니'):b.id==='williwo'?picFit('logo/ww.jpg','윌리워스튜디오'):b.id==='blackbeast'?picFit('logo/vlackveast.png','블랙비스트 나이트 라이딩'):b.id==='myauction'?ytGrid(YTG.myauction,3):b.id==='cdf'?ytGrid(YTG.cdf,2):b.id==='kmong'?picFit('logo/kmong.jpg','SKWS 로고'):b.id==='myauction'?ytPic('lHm_fDfUPi8'):b.id==='cdf'?still('video/cdf.mp4',1.5):b.id==='batontouch'?ytPic('WUALzMa3ZZ8'):b.id==='arun'?ytPic('8fNJkbhj0B0'):pic(b.cover);
 
 
 const FIT=[
@@ -991,16 +1040,42 @@ page('cover cv4',`
  <h1 class="cv4-big">어떤 분야든,<br><u>볼 이유를 만드는</u><br>콘텐츠 PD.</h1>
  <p class="cv4-me"><b>김영훈</b>의 포트폴리오</p>`+F());
 
-// 2. 인사
-page('hello',`
- <div class="h-photo">${pic('image/profile.jpg','김영훈 프로필 사진')}</div>
- <div class="h-t">
+// 2-1. 경력 한눈에 보기
+const CAREER=[
+ ['2023.10 – 현재','마이옥션','콘텐츠기획 팀장','부동산 경매'],
+ ['2022.05 – 2026.03','에이런컴퍼니','콘텐츠 디렉터','문화예술',1],
+ ['2022.08 – 2023.05','원더윈드코리아','비주얼 디렉터 (블랙비스트, 윌리워스튜디오)','패션'],
+ ['2022.08 – 2026.07','SKWS','크몽 플랫폼 앨범아트 디자이너','음악',1],
+ ['2019.09 – 2022.01','체대친구들','콘텐츠 총괄 PD','체대입시 교육'],
+ ['2019.06 – 2019.09','배턴터치','영상 PD','체대입시 교육'],
+];
+// 2. 인사 + 프로필 (한 장)
+page('hello hp',`
+ <div class="hp-l">
+  <div class="hp-photo">${pic('image/profile.jpg','김영훈 프로필 사진')}</div>
+  <div class="hp-id">
+   <h3>김영훈 <small>SKIPP</small></h3>
+   <p class="pf-r">콘텐츠 PD, 브랜드 디자이너</p>
+   <dl class="pf-c"><div><dt>이메일</dt><dd>skippkim@naver.com</dd></div><div><dt>연락처</dt><dd>010-3929-7375</dd></div><div><dt>웹</dt><dd>skippworks.vercel.app</dd></div><div><dt>입사 가능</dt><dd>협의 가능</dd></div></dl>
+  </div>
+ </div>
+ <div class="hp-r">
   <p class="k">안녕하세요.</p>
-  <h2>보이지 않던 것을 찾아<br><em class="pc">보고 싶게</em> 만드는<br>콘텐츠 PD, 김영훈입니다.</h2>
-  <p class="lead">현재 마이옥션(부동산 경매 사이트·컨설팅)에서 콘텐츠기획 팀장으로 일하고 있습니다.<br>지난 3년간 출연자 20여 명의 캐릭터로 시리즈 15개 이상을 기획했고,<br>후임 PD와 프리랜서 PD를 디렉팅하며 팀과 함께 롱폼 400편 넘게 만들었습니다.</p>
-  <div class="h-rows">
-   <div><figure>${pic('spot/stage.jpg')}</figure><div><b><em class="pc">무대에서만 18년,</em> 관객의 시선을 붙잡았습니다.</b><span>비보이팀 맨오브펑키즈를 만들고 이끌며 스위스, 중국, 일본 등 6개국 무대에 섰고, 배틀에서 10회 넘게 우승했습니다. tvN 코미디빅리그 등 방송 무대에도 오르며 관객이 어디서 반응하는지 몸으로 배웠습니다.</span></div></div>
-   <div><figure>${pic('number/image1.jpg')}</figure><div><b>그 감각으로 8년, <em class="pc">7개 브랜드</em>의 성장과 비주얼을 만들어 왔습니다.</b><span class="chips">${BR.map(b=>`<span>${b.short||b.n}</span>`).join('')}</span></div></div>
+  <h2>보이지 않던 것을 찾아 <em class="pc">보고 싶게</em> 만드는<br>콘텐츠 PD, 김영훈입니다.</h2>
+  <p class="lead">현재 마이옥션(부동산 경매 사이트·컨설팅)에서 콘텐츠기획 팀장으로 일하고 있습니다. 지난 3년간 출연자 20여 명의 캐릭터로 시리즈 15개 이상을 기획했고, 후임 PD와 프리랜서 PD를 디렉팅하며 팀과 함께 롱폼 400편 넘게 만들었습니다.</p>
+  <div class="hp-rows">
+   <div><b><em class="pc">무대에서만 18년,</em><br>관객의 시선을 붙잡았습니다.</b><span>비보이팀 맨오브펑키즈를 만들고 이끌며 6개국 무대에 섰고, 배틀 10회 넘게 우승했습니다. tvN&nbsp;코미디빅리그 등 방송 무대에도 올랐습니다.</span></div>
+   <div><b>그 감각으로 8년,<br><em class="pc">7개 브랜드</em>의 성장과 비주얼을 만들었습니다.</b><span class="chips">${BR.map(b=>`<span>${b.short||b.n}</span>`).join('')}</span></div>
+  </div>
+  <div class="hp-b">
+   <div class="hp-car"><p class="hp-h">경력</p>
+    <ol>${CAREER.map((c,i)=>`<li${i===0?' class="now"':''}><span class="cp">${c[0]}</span><b>${c[1]}</b><span class="cr">${c[2]}${c[4]?'<em class="fl">프리랜서</em>':''}</span></li>`).join('')}</ol></div>
+   <dl class="hp-d">
+    <div><dt>학력</dt><dd>동아방송예술대학교 방송연예과<br>서울경신고등학교 졸업<br>서울아현산업정보학교 실용음악과 수료</dd></div>
+    <div><dt>자격</dt><dd>영상제작전문가 1급, 드론조종 4종, 운전면허 1종</dd></div>
+    <div><dt>병역</dt><dd>공군 병 749기 병장 만기전역 (공군사관학교 정훈공보실)</dd></div>
+    <div><dt>도구</dt><dd>Premiere Pro, Photoshop, Illustrator<br>Claude, GPT, Gemini, Typecast, SUNO</dd></div>
+   </dl>
   </div>
  </div>`+F());
 
@@ -1008,42 +1083,6 @@ page('hello',`
 page('o fld',`
  <h2 class="fld-h"><span>어느 분야에서도,</span><b>감각은 통했습니다.</b></h2>
  <ol class="fld-g">${FLD.map(f=>`<li><p class="fld-t">${f[0]}</p><p class="fld-s">${f[1]}<br>${f[2]}<br><em>${f[3]}</em></p></li>`).join('')}</ol>`+F());
-
-// 2-1. 경력 한눈에 보기
-const CAREER=[
- ['2023.10 – 현재','마이옥션','콘텐츠기획 팀장','부동산 경매'],
- ['2022.05 – 2026.03','에이런컴퍼니','콘텐츠 디렉터','문화예술',1],
- ['2022.08 – 2023.05','원더윈드코리아','비주얼 디렉터 (블랙비스트, 윌리워스튜디오)','패션'],
- ['2022.08 – 2026.07','크몽 (SKWS)','앨범아트 디자이너','음악',1],
- ['2019.09 – 2022.01','체대친구들','콘텐츠 총괄 PD','체대입시 교육'],
- ['2019.06 – 2019.09','배턴터치','영상 PD','체대입시 교육'],
-];
-page('pone',`
- <div class="pf-a">
-  <p class="k">프로필</p>
-  <div class="pf-p">${pic('image/profile.jpg','김영훈 프로필 사진')}</div>
-  <h2>김영훈 <small>SKIPP</small></h2>
-  <p class="pf-r">콘텐츠 PD, 브랜드 디자이너</p>
-  <dl class="pf-c"><div><dt>이메일</dt><dd>skippkim@naver.com</dd></div><div><dt>연락처</dt><dd>010-3929-7375</dd></div><div><dt>웹</dt><dd>skippworks.vercel.app</dd></div><div><dt>입사 가능</dt><dd>협의 가능</dd></div></dl>
- </div>
- <div class="pf-b">
-  <div class="pf-n">
-   <div><b>14배</b><span>기업 유튜브 구독자<br>1,800 → 26,000+</span></div>
-   <div><b>280만+</b><span>릴스 3주 조회수</span></div>
-   <div><b>50만+</b><span>업계 최대 규모 회원 수<br>달성에 기여</span></div>
-   <div><b>700편+</b><span>지금까지 만든<br>롱폼 영상</span></div>
-  </div>
-  <dl class="pf-d">
-   <div><dt>학력</dt><dd>동아방송예술대학교 방송연예과<br>서울경신고등학교 졸업<br>서울아현산업정보학교 실용음악과 수료</dd></div>
-   <div><dt>자격</dt><dd>영상제작전문가 1급<br>드론조종 4종<br>운전면허 1종</dd></div>
-   <div><dt>병역</dt><dd>공군 병 749기 병장 만기전역<br>(공군사관학교 정훈공보실)</dd></div>
-   <div><dt>도구</dt><dd>Premiere Pro, Photoshop, Illustrator<br>Claude, GPT, Gemini, Typecast, SUNO</dd></div>
-  </dl>
- </div>
- <div class="pf-e">
-  <p class="gl-h">경력</p>
-  <ol class="car">${CAREER.map((c,i)=>`<li${i===0?' class="now"':''}><span class="cp">${c[0]}${c[4]?'<em class="fl">프리랜서</em>':''}</span><b>${c[1]}</b><span class="cr">${c[2]}</span><span class="ci">${c[3]}</span></li>`).join('')}</ol>
- </div>`+F());
 
 // 4. 시스템
 page('o sys',`
@@ -1140,12 +1179,12 @@ MAIN.forEach((b,bi)=>{
 // 그 외 작업
 const kmong=BR.find(b=>b.id==='kmong'), baton=BR.find(b=>b.id==='batontouch');
 page('etc',`
- <header class="ph"><div><p class="k">그 외 작업</p><h2>배턴터치와 크몽</h2></div><p class="ph-r">전체 작업은 skippworks.vercel.app 에서</p></header>
+ <header class="ph"><div><p class="k">그 외 작업</p><h2>배턴터치와 SKWS</h2></div><p class="ph-r">전체 작업은 skippworks.vercel.app 에서</p></header>
  <div class="etc-g">
   <article><p class="ek">${baton.what}</p><h3>배턴터치 <small>${baton.m}</small></h3>
    <ul><li>전국 5개 도시 실기평가 현장 촬영</li><li>브랜드 다큐 6편 기획, 촬영, 편집, 음악까지 1인 제작</li></ul>
    <div class="eth">${['울산','대구','순천','논산'].map(t=>BATON.find(v=>v.t===t)).map(v=>ytA(v.v,v.t)).join('')}</div></article>
-  <article><p class="ek">${kmong.what}</p><h3>크몽 <small>${kmong.m}</small></h3>
+  <article><p class="ek">${kmong.what}</p><h3>SKWS <small>${kmong.m}</small></h3>
    <ul><li>앨범 커버 50+ 작품, 컨셉 기획부터 완성까지</li><li>트로트부터 힙합까지 전 장르, 평균 별점 4.9</li></ul>
    <div class="eal">${[3,1,2,4,5,6,7,8].map(n=>pic(`image/album${n}.jpg`)).join('')}</div></article>
  </div>`+F());
