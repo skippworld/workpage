@@ -959,6 +959,109 @@ html.lock .bgml{display:none}
 @media (prefers-reduced-motion:reduce){.bgml .mq-in{animation:none}}
 @media screen and (max-width:860px),screen and (orientation:portrait){.bgml .mq{width:min(220px,100%)}.bgml .mq-in>span{font-size:10px}}
 .bl-now.idle{font-style:normal;font-weight:700;color:rgba(255,255,255,.7)}
+/* 볼륨 조절 */
+.bgmv{position:fixed;left:0;bottom:84px;z-index:57;display:flex;align-items:center;gap:10px;height:42px;padding:0 14px 0 12px;background:#16130f;color:#fff;border-radius:999px;box-shadow:0 16px 34px -16px rgba(0,0,0,.6);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .35s,transform .45s var(--E)}
+.bgmv.show{opacity:1;transform:none;pointer-events:auto}
+.bgmv svg{width:18px;height:18px;flex:none;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bgmv svg path:first-child{fill:#fff}
+.bgmv.mute .w1,.bgmv.mute .w2{opacity:.2}
+.bgmv input{width:110px;height:20px;accent-color:var(--o);cursor:pointer;margin:0}
+.bgmv output{width:22px;font-size:12px;font-weight:700;text-align:right;color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums}
+.bgmv input:focus-visible{outline:2px solid var(--o);outline-offset:2px;border-radius:4px}
+html.lock .bgmv{display:none}
+/* 가사 띠 자동 흐림 */
+.bgml.show.dim{opacity:.45}
+.bgml.show.dim:hover,.bgml.show.dim:focus-visible{opacity:1}
+@media screen and (max-width:860px),screen and (orientation:portrait){
+ .sys .stk,.team .stk{align-content:start;padding-top:max(72px,9vh)}
+ .sy-h h2{font-size:min(7.6vw,4.4vh)}
+ .sy-t .sum b{font-size:min(5.6vw,3.4vh)}
+ .sys .sy-r{max-height:calc(100svh - 72px - 46vh);overflow:visible}
+}
+@media screen and (max-width:860px),screen and (orientation:portrait){
+ .bgml{padding:0 12px 0 28px;border-radius:0 999px 999px 0}
+ .bgml .mq{display:none}
+ .bgml .bl-now{font-size:12px}
+ .bgml{max-width:min(58vw,260px)!important}
+ .bgml.show.dim{opacity:.22}
+}
+/* 모바일: 매뉴얼 3권 부채꼴 */
+@media screen and (max-width:860px),screen and (orientation:portrait){
+ .sys .mans{display:block;position:relative;height:min(42vh,330px);width:100%;margin:2vh 0 0}
+ .sys .man{position:absolute;bottom:0;width:46%;height:92%;padding:12px 12px 10px;gap:6px;overflow:hidden;transform-origin:50% 115%;transform:translateY(30px) rotate(0deg);transition:transform .8s var(--E),opacity .5s}
+ .sys .man.on{transform:rotate(var(--rt,0deg))}
+ .sys .man0{left:1%;--rt:-11deg;z-index:1}
+ .sys .man1{left:27%;--rt:0deg;z-index:3;height:96%}
+ .sys .man2{right:1%;--rt:11deg;z-index:2}
+ .sys .man .mt{font-size:13.5px}
+ .sys .man .mt small{font-size:10.5px}
+ .sys .man li{font-size:11px;line-height:1.4}
+ .sys .man ul{gap:4px}
+}
+@media screen and (max-width:860px),screen and (orientation:portrait){
+ .sys .mans{height:min(36vh,290px);width:92%;margin:3vh auto 0}
+ .sys .man{width:40%;transform-origin:50% 130%}
+ .sys .man0{left:4%;--rt:-9deg}
+ .sys .man1{left:30%}
+ .sys .man2{right:4%;--rt:9deg}
+}
+.hl-t .pm{display:none}
+@media screen and (max-width:860px),screen and (orientation:portrait){.hl-t .pd{display:none}.hl-t .pm{display:inline}}
+@media screen and (max-width:860px),screen and (orientation:portrait){.hello .hl-m{height:min(34svh,300px)}.hello .stk{gap:2.4vh}}
+/* 2026.11e 구조: 메인 → 인사 → 분야(flds) → 감각은 통했습니다 → 시스템 */
+.hook{--f:0}
+.flds{--f:clamp(0, calc((var(--p) - .6667) * 6), 1)}
+.flds .stk{display:flex;flex-direction:column;justify-content:center}
+.flds .hk{z-index:1}
+.flds .hk-y .hk-f .pt2,.flds .hk-y .hk-f .pt2.onf,.flds[data-step] .hk-y .hk-f .pt2.onf{color:var(--o)!important}
+.flds[data-step="6"] .hk-end>.e1{transform:scale(.72)}
+.flds[data-step="6"] .hk-end>.e1.on{opacity:.45}
+.flds .cue{opacity:0}
+/* 매뉴얼 카드 뽑기 */
+.sys .mans{pointer-events:auto}
+.sys .man{cursor:pointer;transition:transform .55s var(--E),opacity .35s,box-shadow .35s}
+@media (hover:hover) and (pointer:fine){
+ .sys .man.on:hover{transform:rotate(var(--rt,0deg)) translateY(-26px) scale(1.04);z-index:6;box-shadow:0 40px 70px -28px rgba(20,18,16,.6)}
+ .sys .mans:hover .man.on:not(:hover){opacity:.55}
+}
+.sys .man.on.pick{transform:translateY(-18%) rotate(0deg) scale(1.06)!important;z-index:6;box-shadow:0 40px 70px -28px rgba(20,18,16,.6)}
+.sys .mans.picking .man.on:not(.pick){opacity:.5}
+/* 모바일 하단 버튼 영역 확보 (390px 이상 기준) */
+@media screen and (max-width:860px),screen and (orientation:portrait){
+ .sys .spec li:nth-child(n+5){display:none}
+ .sys .spec{padding-bottom:10px}
+ .sys .sy-r{align-self:start}
+ .sys .ig3{max-width:64vw;margin-top:1vh}
+ .team .org{transform:scale(.86);transform-origin:50% 0;margin-bottom:-12%}
+ .team .tm-t h2{font-size:min(9vw,5.4vh)}
+ .fit .fc .fb{font-size:12px}
+ .fit .fc .fl{font-size:12px;line-height:1.45;margin-bottom:4px}
+ .fit .fc ul li{font-size:11.5px;line-height:1.4}
+ .fit .fi-t h2{font-size:min(9vw,5.4vh)}
+}
+
+@media screen and (max-width:860px),screen and (orientation:portrait){
+ .fit br.dk{display:none}
+ .fit .fi-t h2{font-size:min(8.4vw,5vh)}
+ .fit .fc{padding:7px 12px}
+ .fit .fc.cur{padding:11px 13px}
+ .fit .fits{gap:5px}
+ .sys .sy-r{align-items:start}
+ .sys .stk{grid-template-rows:auto 1fr}
+ .team .org{transform:scale(.8)}
+ .team .tm-t h2{font-size:min(8vw,4.8vh)}
+ .team .tm-t p:not(.sh-k):not(.up){font-size:12.5px}
+}
+@media screen and (max-width:860px),screen and (orientation:portrait){
+ .sys .sy-r{transition:transform .7s var(--E)}
+ .sys[data-step="0"] .sy-r,.sys[data-step="2"] .sy-r{transform:translateY(-11vh)}
+ .sys[data-step="1"] .sy-r{transform:translateY(-3vh)}
+}
+@media screen and (max-width:860px),screen and (orientation:portrait){
+ .touch .tp2{grid-template-columns:repeat(2,minmax(0,34vw))!important;justify-content:start}
+ .touch .tp3.tall{grid-template-columns:repeat(3,minmax(0,24vw))!important;justify-content:start}
+ .team .org{transform:scale(.76)}
+}
 
 #lb{position:fixed;inset:0;z-index:90;background:rgba(8,7,6,.96);display:none;overflow:auto}
 #lb.open{display:block}
@@ -1120,6 +1223,7 @@ html.lock .bgml{display:none}
 <button id="totop" class="totop" type="button" aria-label="맨 위로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button>
 <button id="bgml" class="bgml" type="button" aria-label="가사 전체 보기"><span class="mq" aria-label="SUNO AI를 활용하여 만든 노래, Skippworld - Under The Surface"><span class="mq-in" aria-hidden="true"><span>(*SUNO AI를 활용하여 만든 노래) Skippworld - Under The Surface</span><span>(*SUNO AI를 활용하여 만든 노래) Skippworld - Under The Surface</span></span></span><span class="bl-now idle">잠시 후 이곳에 가사가 나옵니다</span></button>
 <div id="bgmc" class="bgmc" role="region" aria-label="배경음악 정보"><div class="bc-h"><div><b>Skippworld - Under The Surface</b><small>*SUNO AI를 활용하여 만든 노래</small></div><button type="button" class="bc-x" aria-label="가사 카드 닫기">×</button></div><div class="bc-sync" aria-live="polite"><p class="bc-now">잠시 후 이곳에 가사가 나옵니다</p><p class="bc-next"></p></div><ul class="bc-list"></ul><button type="button" class="bc-more" aria-expanded="false">가사 전체</button></div>
+<div id="bgmv" class="bgmv" role="group" aria-label="배경음악 볼륨"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w1" d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path class="w2" d="M18.5 7a7 7 0 0 1 0 10"/></svg><input type="range" min="0" max="100" step="1" value="30" aria-label="볼륨"><output>30</output></div>
 <button id="bgm" class="bgm" type="button" aria-label="배경음악 켜기" aria-pressed="false" title="배경음악"><svg class="nt" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
 <button id="auto" class="auto" type="button" aria-label="포트폴리오 자동 재생"><span class="ai"><span class="ring"></span><svg class="pl0" viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg><svg class="pz" viewBox="0 0 10 12"><path d="M0 0h3.5v12H0zM6.5 0H10v12H6.5z"/></svg></span><span class="al">자동 재생</span></button>
 <div id="gal" role="dialog" aria-modal="true" aria-label="작업 모아보기"></div>
@@ -1412,14 +1516,9 @@ const R_=(a,b,html,tag='div',cls='')=>`<${tag} class="rg ${cls}" data-r="${a},${
 const SD=(k,d,html,tag='div',cls='')=>`<${tag} class="st ${cls}" data-s="${k}" style="--d:${d}s">${html}</${tag}>`;
 const HTML=[
 // ① 훅 (7동작)
-scene('hook',8,800,`
- <div class="rise"></div>
- ${R_(3,7,vid('video/hero.mp4','number/image2.jpg','대표 작업 영상'),'div','hk-bg hk-vid')}
+scene('hook',1,100,`
  <div class="hk">
   ${R_(0,0,`<ul class="hk-loop" aria-label="부동산 경매, 체대입시, 패션 브랜드, 비보이 대회, 앨범 커버"><li style="--i:0">부동산 경매</li><li style="--i:1">체대입시</li><li style="--i:2">패션 브랜드</li><li style="--i:3">비보이 대회</li><li style="--i:4">앨범 커버</li></ul><h1 class="hk-big hk-a"><span class="hk-ain">${S_(0,'어떤 분야든,','span')}${SD(0,.6,'<u class="ul">볼 이유를 만드는</u>','span')}${SD(0,1.2,'콘텐츠 PD.','span')}</span></h1>`,'div','hk-main')}
-  <p class="hk-end">${R_(1,2,'어느 분야에서도,','span','e1')}${R_(2,2,'감각은 통했습니다.','span','w')}</p>
-  ${R_(2,2,'김영훈의 포트폴리오','p','hk-me')}
-  ${R_(3,3,`<p class="hk-ft">부동산 경매</p><div class="hk-big hk-f">${S_(3,'멈춰 있던 기업 채널은','span')}${SD(3,.45,'출연진 IP 기획을 통해','span')}${SD(3,.9,'14배 성장으로.','span','pt2')}</div>`,'div','hk-y')}${R_(4,4,`<p class="hk-ft">체대입시</p><div class="hk-big hk-f">${S_(4,'유튜브 채널은','span')}${SD(4,.45,'콘텐츠 확장과 함께','span')}${SD(4,.9,'대치동 학원으로.','span','pt2')}</div>`,'div','hk-y')}${R_(5,5,`<p class="hk-ft">패션 브랜드</p><div class="hk-big hk-f">${S_(5,'신규 브랜드는','span')}${SD(5,.45,'무신사 입점과','span')}${SD(5,.9,'독일 전시회로.','span','pt2')}</div>`,'div','hk-y')}${R_(6,6,`<p class="hk-ft">비보이 대회</p><div class="hk-big hk-f">${S_(6,'낯선 브레이킹은','span')}${SD(6,.45,'객석이 가득 차는','span')}${SD(6,.9,'대회로.','span','pt2')}</div>`,'div','hk-y')}${R_(7,7,`<p class="hk-ft">앨범 커버</p><div class="hk-big hk-f">${S_(7,'귀로 듣던 음악은','span')}${SD(7,.45,'눈으로 보는','span')}${SD(7,.9,'아트워크로.','span','pt2')}</div>`,'div','hk-y')}
  </div>
  <div class="cue" aria-hidden="true"><span>내려서 보기</span><i></i></div>`),
 
@@ -1432,11 +1531,25 @@ scene('hello',3,300,`
   ${O_(2,pic('number/image1.jpg','대표 작업 이미지'))}
  </div>
  <div class="hl-t">
-  ${O_(0,'<p class="hl-hi">안녕하세요.</p><h2><span class="hln" style="--i:0"><span>보이지 않던 것을 찾아</span></span><span class="hln" style="--i:1"><span><em class="pc">보고 싶게</em> 만드는</span></span><span class="hln" style="--i:2"><span>콘텐츠 PD, 김영훈입니다.</span></span></h2><p>현재 마이옥션(부동산 경매 사이트·컨설팅)에서 <br class="d">콘텐츠기획 팀장으로 일하고 있습니다. <br>지난 3년간 출연자 20여 명의 캐릭터로 <br class="d">시리즈 15개 이상을 기획했고, <br>후임 PD와 프리랜서 PD를 디렉팅하며 <br class="d">팀과 함께 롱폼 400편 넘게 만들었습니다.</p>')}
+  ${O_(0,'<p class="hl-hi">안녕하세요.</p><h2><span class="hln" style="--i:0"><span>보이지 않던 것을 찾아</span></span><span class="hln" style="--i:1"><span><em class="pc">보고 싶게</em> 만드는</span></span><span class="hln" style="--i:2"><span>콘텐츠 PD, 김영훈입니다.</span></span></h2><p><span class="pd">현재 마이옥션(부동산 경매 사이트·컨설팅)에서 <br class="d">콘텐츠기획 팀장으로 일하고 있습니다. <br>지난 3년간 출연자 20여 명의 캐릭터로 <br class="d">시리즈 15개 이상을 기획했고, <br>후임 PD와 프리랜서 PD를 디렉팅하며 <br class="d">팀과 함께 롱폼 400편 넘게 만들었습니다.</span><span class="pm">현재 마이옥션(부동산 경매) 콘텐츠기획 팀장입니다. <br>출연자 20여 명의 캐릭터로 시리즈 15개 이상, <br>PD 4명을 이끌며 롱폼 400편 넘게 만들었습니다.</span></p>')}
   ${O_(1,'<h2><span class="hln" style="--i:0"><span><em class="pc">무대에서만 18년,</em></span></span><span class="hln" style="--i:1"><span>관객의 시선을</span></span><span class="hln" style="--i:2"><span>붙잡았습니다.</span></span></h2><p>비보이팀 맨오브펑키즈를 만들고 이끌며 <br>스위스, 중국, 일본 등 6개국 무대에 섰고, <br>크고 작은 배틀에서 10회 넘게 우승했습니다. <br>tvN 코미디빅리그 등 방송 무대에도 오르며 <br>관객이 어디서 반응하는지 몸으로 배웠습니다.</p>')}
   ${O_(2,`<h2><span class="hln" style="--i:0"><span>그 감각으로 8년,</span></span><span class="hln" style="--i:1"><span><em class="pc">7개 브랜드</em>의</span></span><span class="hln" style="--i:2"><span>성장과 비주얼을</span></span><span class="hln" style="--i:3"><span>만들어 왔습니다.</span></span></h2><p class="chips">${BR.map(b=>`<span>${b.short||b.n}</span>`).join('')}</p>`)}
  </div>
  <ol class="dots4" aria-hidden="true"><li></li><li></li><li></li></ol>`),
+
+// 분야 다섯 + 감각은 통했습니다
+scene('flds',7,700,`
+ <div class="rise"></div>
+ ${R_(0,4,vid('video/hero.mp4','number/image2.jpg','대표 작업 영상'),'div','hk-bg hk-vid')}
+ <div class="hk">
+  ${R_(0,0,`<p class="hk-ft">부동산 경매</p><div class="hk-big hk-f">${S_(0,'멈춰 있던 기업 채널은','span')}${SD(0,.45,'출연진 IP 기획을 통해','span')}${SD(0,.9,'14배 성장으로.','span','pt2')}</div>`,'div','hk-y')}
+  ${R_(1,1,`<p class="hk-ft">체대입시</p><div class="hk-big hk-f">${S_(1,'유튜브 채널은','span')}${SD(1,.45,'콘텐츠 확장과 함께','span')}${SD(1,.9,'대치동 학원으로.','span','pt2')}</div>`,'div','hk-y')}
+  ${R_(2,2,`<p class="hk-ft">패션 브랜드</p><div class="hk-big hk-f">${S_(2,'신규 브랜드는','span')}${SD(2,.45,'무신사 입점과','span')}${SD(2,.9,'독일 전시회로.','span','pt2')}</div>`,'div','hk-y')}
+  ${R_(3,3,`<p class="hk-ft">비보이 대회</p><div class="hk-big hk-f">${S_(3,'낯선 브레이킹은','span')}${SD(3,.45,'객석이 가득 차는','span')}${SD(3,.9,'대회로.','span','pt2')}</div>`,'div','hk-y')}
+  ${R_(4,4,`<p class="hk-ft">앨범 커버</p><div class="hk-big hk-f">${S_(4,'귀로 듣던 음악은','span')}${SD(4,.45,'눈으로 보는','span')}${SD(4,.9,'아트워크로.','span','pt2')}</div>`,'div','hk-y')}
+  <p class="hk-end">${R_(5,6,'어느 분야에서도,','span','e1')}${R_(6,6,'감각은 통했습니다.','span','w')}</p>
+ </div>
+ `),
 
 ].join('');
 
@@ -1494,7 +1607,7 @@ scene('touch',4,400,`
 scene('fit',8,800,`
  <div class="fi-t">
   <p class="sh-k">이런 고민이 있는 팀이라면</p>
-  <h2>지금,<br>제가 필요한<br>팀입니다.</h2>
+  <h2>지금, <br class="dk">제가 필요한<br>팀입니다.</h2>
   <p class="fi-n"><b>1</b> / 5</p>
  </div>
  <ol class="fits">${FIT.map((f,i)=>`<li class="fc" data-i="${i}"><p class="fh"><i>${i+1}</i><b>${f[0]}</b></p><div class="fb"><div><p class="fl">${f[1]}</p><ul>${f[2].map(x=>`<li>${x}</li>`).join('')}</ul></div></div></li>`).join('')}</ol>
@@ -1731,7 +1844,7 @@ addEventListener('keydown',e=>{ if(['ArrowDown','ArrowUp','PageDown','PageUp',' 
 
 /* ── 자동 재생 ── */
 const AB=$('#auto'); let autoOn=false, aT=0, aI=0, aStart=0, aDur=0, aRaf=0;
-const DWELL={hook:[4200,2200,3000,3000,3000,3000,3000,3200],hello:[3400,3600,4200],ind:[6400,4800],sys:[3800,3800,4400],team:[3400,3600],touch:[3200,2800,3000,3400],fit:[3200,3200,3600,3000,3400,2600,2400,1600]};
+const DWELL={hook:[4600],flds:[3000,3000,3000,3000,3000,2400,3400],hello:[3400,3600,4200],ind:[6400,4800],sys:[3800,3800,4400],team:[3400,3600],touch:[3200,2800,3000,3400],fit:[3200,3200,3600,3000,3400,2600,2400,1600]};
 const SPEED=.5;   // 자동 재생 속도 (1 = 기존, .5 = 2배 빠르게)
 const dwell=t=>Math.round((t.s?(DWELL[t.s.className.split(' ')[1]]||[])[t.k]||3200:(t.sec.id==='work'?3200:3800))*SPEED);
 function ring(){ if(!autoOn) return; AB.style.setProperty('--ap',Math.min(1,(performance.now()-aStart)/aDur)); aRaf=requestAnimationFrame(ring); }
@@ -1757,7 +1870,7 @@ addEventListener('scroll',()=>TT.classList.toggle('show',scrollY>innerHeight*.8)
 const LYR=[["Hook", ["Under the surface, under the surface", "아무도 몰랐던 결을 따라가", "Bring it to the light, make it worth it", "흐린 그림 위로 색이 번져가", "Under the surface, under the surface", "아무도 몰랐던 결을 따라가", "Bring it to the light, make it worth it", "흐린 그림 위로 색이 번져가"]], ["Verse 1", ["어린 날 차가운 floor 위에서 찾은 rhythm", "박수 전에 오는 침묵, 그건 매일 치른 시험", "That's where I learned it, never from a page", "관객의 숨이 멈출 때, 그게 나의 stage", "작은 방 불 꺼진 밤, 화면 하나 켜 놓고", "Nobody showed me how, 혼자 밤을 새워 놓고", "Every cut, every layer, 손에 익을 때까지 배웠지", "또 다른 꿈의 시작, 방 한 칸에서 켜졌지", "이젠 카메라 뒤로, 빛의 반대편으로", "Now I'm the one who makes the spotlight glow"]], ["Hook", ["Under the surface, under the surface", "아무도 몰랐던 결을 따라가", "Bring it to the light, make it worth it", "흐린 그림 위로 색이 번져가", "Under the surface, under the surface", "아무도 몰랐던 결을 따라가", "Bring it to the light, make it worth it", "흐린 그림 위로 색이 번져가"]], ["Verse 2", ["무대를 내려와 낯선 동네마다 짐을 풀었지", "Different streets, different names, 그래도 같은 길이지", "다들 안 된다던 곳, 아무도 안 보던 corner", "난 거기서 멈춰 섰어, 그 안에 숨은 color", "카메라 앞에선 굳어 있던 얼굴들", "One small spark, 웃음이 번지던 그 순간들", "혼자 밤새던 그 방, 이젠 문이 열려 있어", "Not alone anymore, 나란히 선 crew가 있어", "Still that kid on the cold floor, 심장은 그대로야", "꿈의 모양만 바뀌었지, 이번엔 비추는 쪽이야"]], ["Bridge", ["소리 없는 곳에도 리듬은 흐르고", "빛이 없는 곳에도 색은 숨 쉬고", "Different worlds, same current underneath", "I hold my breath and let the silence breathe", "물 아래 잠든 빛, 아무도 모르게", "난 손을 뻗어 수면 위로, 조용하게"]], ["Hook", ["Under the surface, under the surface", "아무도 몰랐던 결을 따라가", "Bring it to the light, make it worth it", "흐린 그림 위로 색이 번져가", "Under the surface, under the surface", "아무도 몰랐던 결을 따라가", "Bring it to the light, make it worth it", "흐린 그림 위로 색이 번져가"]], ["Outro", ["Under the surface (Under the surface)", "아무도 몰랐던 결을 따라가", "Bring it to the light", "흐린 그림 위로 색이 번져가"]]];
 /* ── 배경음악 + 가사 카드 ── */
 (()=>{ const B=$('#bgm'), A=$('#auto'), C=$('#bgmc'), S=$('#bgml'); if(!B) return;
-  let au=null, on=false, fr=0, lrc=null, cur=-1; const IDLE='잠시 후 이곳에 가사가 나옵니다';
+  let au=null, on=false, fr=0, lrc=null, cur=-1, level=.3; const IDLE='잠시 후 이곳에 가사가 나옵니다';
   const flat=[]; const listH=LYR.map(([sec,ls])=>`<li class="sec">${sec}</li>`+ls.map(t=>{ flat.push(t); return `<li data-i="${flat.length-1}">${t}</li>`; }).join('')).join('');
   $('.bc-list',C).innerHTML=listH;
   const rows=$$('.bc-list li[data-i]',C), nowEl=$('.bc-now',C), nxtEl=$('.bc-next',C);
@@ -1774,6 +1887,16 @@ const LYR=[["Hook", ["Under the surface, under the surface", "아무도 몰랐�
   // iOS 사파리는 audio.volume을 바꿀 수 없어서, 가능하면 Web Audio의 gain으로 소리 크기를 조절
   const vol=v=>{ if(gain) gain.gain.value=v; else au.volume=v; };
   const getVol=()=>gain?gain.gain.value:au.volume;
+  const V=$('#bgmv'), VR=$('input',V), VO=$('output',V); let vT=0, dT=0;
+  const hideVolLater=()=>{ clearTimeout(vT); vT=setTimeout(()=>{ if(!V.matches(':hover')&&!V.contains(document.activeElement)) V.classList.remove('show'); else hideVolLater(); },3500); };
+  const showVol=()=>{ if(!on) return; V.classList.add('show'); hideVolLater(); };
+  const wake=()=>{ S.classList.remove('dim'); clearTimeout(dT); dT=setTimeout(()=>{ if(!S.matches(':hover')) S.classList.add('dim'); },innerWidth<=860||matchMedia('(orientation:portrait)').matches?4000:10000); };
+  VR.addEventListener('input',()=>{ level=VR.value/100; VO.textContent=VR.value; V.classList.toggle('mute',level===0); cancelAnimationFrame(fr); if(au&&on) vol(level); hideVolLater(); });
+  ['pointerdown','focus','keydown'].forEach(ev=>VR.addEventListener(ev,hideVolLater));
+  V.addEventListener('pointerleave',hideVolLater);
+  B.addEventListener('pointerenter',()=>{ if(on&&matchMedia('(hover:hover)').matches) showVol(); });
+  S.addEventListener('pointerenter',()=>{ S.classList.remove('dim'); clearTimeout(dT); });
+  S.addEventListener('pointerleave',wake);
   const fade=(to,done)=>{ cancelAnimationFrame(fr); const from=getVol(), t0=performance.now(), d=900;
     const step=t=>{ const k=Math.min(1,(t-t0)/d); vol(Math.max(0,Math.min(1,from+(to-from)*k))); if(k<1) fr=requestAnimationFrame(step); else if(done) done(); }; fr=requestAnimationFrame(step); };
   const set=v=>{ on=v; B.classList.toggle('on',v); B.setAttribute('aria-pressed',v); B.setAttribute('aria-label',v?'배경음악 끄기':'배경음악 켜기'); S.classList.toggle('show',v); document.documentElement.classList.toggle('bgmon',v); if(!v) C.classList.remove('show','open'); };
@@ -1783,8 +1906,8 @@ const LYR=[["Hook", ["Under the surface, under the surface", "아무도 몰랐�
       vol(0);
       au.addEventListener('timeupdate',tick); au.addEventListener('ended',()=>{ au.currentTime=0; au.play().catch(()=>{}); }); au.addEventListener('seeked',()=>{ cur=-2; tick(); });
       au.addEventListener('error',()=>{ set(false); B.classList.add('err'); setTimeout(()=>B.classList.remove('err'),1600); }); }
-    if(!on){ if(ctx&&ctx.state==='suspended') ctx.resume(); au.play().then(()=>{ set(true); fade(.3); }).catch(()=>set(false)); }
-    else { set(false); fade(0,()=>au.pause()); }
+    if(!on){ if(ctx&&ctx.state==='suspended') ctx.resume(); au.play().then(()=>{ set(true); fade(level); showVol(); wake(); }).catch(()=>set(false)); }
+    else { set(false); V.classList.remove('show'); clearTimeout(dT); S.classList.remove('dim'); fade(0,()=>au.pause()); }
   });
   $('.bc-x',C).addEventListener('click',()=>C.classList.remove('show','open'));
   S.addEventListener('click',()=>{ const o=!C.classList.contains('show'); C.classList.toggle('show',o); C.classList.toggle('open',o); $('.bc-more',C).setAttribute('aria-expanded',o); $('.bc-more',C).textContent=o?'가사 접기':'가사 전체'; if(o){ const r=$('.bc-list li.cur',C); if(r) r.scrollIntoView({block:'center'}); } });
@@ -1792,8 +1915,18 @@ const LYR=[["Hook", ["Under the surface, under the surface", "아무도 몰랐�
   document.addEventListener('visibilitychange',()=>{ if(!au||!on) return; if(document.hidden) au.pause(); else au.play().catch(()=>{}); });
   const place=()=>{ if(!A) return; const r=A.getBoundingClientRect(); if(!r.width) return; B.style.right=(innerWidth-r.left+10)+'px'; B.style.bottom=(innerHeight-r.bottom+(r.height-B.offsetHeight)/2)+'px';
     if(innerWidth>860){ C.style.right=(innerWidth-r.right)+'px'; } else C.style.right=''; C.style.bottom=(innerHeight-r.top+12)+'px';
-    const bb=B.getBoundingClientRect(); S.style.right=(innerWidth-bb.left+8)+'px'; S.style.bottom=(innerHeight-bb.bottom)+'px'; S.style.height=bb.height+'px'; S.style.maxWidth=Math.max(140,Math.min(460,bb.left-16))+'px'; };
+    const bb=B.getBoundingClientRect(); S.style.right=(innerWidth-bb.left+8)+'px'; S.style.bottom=(innerHeight-bb.bottom)+'px'; const mob=innerWidth<=860||matchMedia('(orientation:portrait)').matches; S.style.height=(mob?34:bb.height)+'px'; if(mob) S.style.bottom=(innerHeight-bb.bottom+(bb.height-34)/2)+'px'; S.style.maxWidth=Math.max(140,Math.min(460,bb.left-16))+'px';
+    const vw=V.offsetWidth||170; V.style.left=Math.max(8,Math.min(innerWidth-vw-8,bb.left+bb.width/2-vw/2))+'px'; V.style.bottom=(innerHeight-bb.top+10)+'px'; };
   addEventListener('resize',place); if(window.ResizeObserver) new ResizeObserver(place).observe(A); place(); setTimeout(place,600);
+})();
+
+/* ── 매뉴얼 카드: 터치하면 한 장 뽑기 ── */
+(()=>{ const M=$('.sys .mans'); if(!M) return;
+  const clear=()=>{ $$('.man',M).forEach(c=>c.classList.remove('pick')); M.classList.remove('picking'); };
+  M.addEventListener('click',e=>{ const c=e.target.closest('.man'); if(!c) return; if(matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    const was=c.classList.contains('pick'); clear(); if(!was){ c.classList.add('pick'); M.classList.add('picking'); } e.stopPropagation(); });
+  document.addEventListener('click',e=>{ if(!e.target.closest('.sys .mans')) clear(); });
+  addEventListener('scroll',()=>{ if(M.classList.contains('picking')){ const r=M.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) clear(); } },{passive:true});
 })();
 
 })();
