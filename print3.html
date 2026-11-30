@@ -784,6 +784,12 @@ p,li,dd,span{text-wrap:pretty}
 .hp-car li{grid-template-columns:148px 128px 1fr;gap:10px}.hp-car .cp{white-space:nowrap;font-size:15px}.hp-car .cr{font-size:15px}
 .hp-car li{grid-template-columns:158px 136px 1fr}
 .hp-d{gap:14px}.hp-d>div{display:block}.hp-d dt{margin-bottom:4px}.hp-d dd{line-height:1.6}
+/* 2쪽: 사진을 표지처럼 여백 안에 */
+.hp{grid-template-columns:340px 1fr;gap:90px;padding:0 110px}
+.hp-l{height:auto;background:none;padding-top:84px}
+.hp-photo{height:425px}
+.hp-id{padding:34px 0 0;border-top:0}
+.hp .pfoot{left:110px}
 
 </style>
 </head>
@@ -868,7 +874,7 @@ const BR=[
  {id:'batontouch',n:'배턴터치',what:'체육대학 입시 교육업',m:'영상 PD, 2019.06 – 2019.09',th:'t-dark',rt:'t-black',cls:'sp-map',
   x:'체대입시생의 꿈을 다큐로.',st:[['5개 도시','직접 돌며 촬영'],['1인','기획, 촬영, 편집, 음악'],['100%','제작 기여도']],
   r:`<div class="fill ytcover" data-yt="R-TXIL2F4FA">${src('유튜브 영상 (자동 재생, 음소거)','실기능력평가 현장스케치')}<div class="ytf"><img src="${yt('R-TXIL2F4FA')}" alt="" onerror="this.remove()"></div></div><div class="kmap over">${koreaSvg()}</div>`, cover:yt('Afy54zR10uY'), cv:'유튜브 썸네일'},
- {id:'kmong',n:'SKWS',short:'SKWS',sub:'(개인 브랜드)',what:'앨범커버 아트 디자인',m:'크몽 플랫폼 앨범아트 디자이너, 2022.08 – 2026.07',th:'t-paper',rt:'t-black',
+ {id:'kmong',n:'SKWS',short:'SKWS',what:'앨범커버 아트 디자인',m:'크몽 플랫폼 앨범아트 디자이너, 2022.08 – 2026.07',th:'t-paper',rt:'t-black',
   x:'들리는 음악을 보이는 커버로.',st:[['4.9<u>★</u>','평균 별점, 5점 만점'],['모든 장르','트로트부터 힙합까지'],['50+ 작품','컨셉 기획부터 완성까지']],
   r:`<div class="mos">${src('image/album1.jpg ~ album9.jpg','앨범 커버 9장')}${Array.from({length:9},(_,i)=>img(`image/album${i+1}.jpg`)).join('')}</div>`, cover:'image/album1.jpg'},
  {id:'blackbeast',n:'블랙비스트',what:'데님 전문 패션 브랜드',m:'비주얼 디렉터, 2022.08 – 2023.05',th:'t-black',rt:'t-black',
