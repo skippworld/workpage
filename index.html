@@ -1070,6 +1070,32 @@ html.lock .bgmv{display:none}
  .b10 i{transition-duration:.8s;transition-delay:calc(var(--i) * 40ms)}
 }
 
+/* 인스타 카드: 부채꼴 + 뽑기 */
+.sys .ig3{pointer-events:auto;align-items:end}
+.sys .ig3 figure{position:relative;transform-origin:50% 120%;transition:rotate .55s var(--E),translate .55s var(--E),scale .55s var(--E);cursor:pointer}
+.sys .ig3 figure>*{transition:opacity .35s}
+.sys .ig3 figure:nth-child(1){rotate:-9deg;translate:30% 6%;z-index:1}
+.sys .ig3 figure:nth-child(2){z-index:3;scale:1.04}
+.sys .ig3 figure:nth-child(3){rotate:9deg;translate:-30% 6%;z-index:1}
+.sys .ig3 .m{box-shadow:0 24px 44px -20px rgba(20,18,16,.6)}
+@media (hover:hover) and (pointer:fine){
+ .sys .ig3 figure:hover{rotate:0deg;translate:0 -8%;scale:1.08;z-index:6}
+ .sys .ig3 figure:nth-child(1):hover{translate:22% -8%}
+ .sys .ig3 figure:nth-child(3):hover{translate:-22% -8%}
+ .sys .ig3:hover figure:not(:hover)>*{opacity:.5}
+}
+.sys .ig3 figure.pick{rotate:0deg;translate:0 -6%;scale:1.08;z-index:6}
+.sys .ig3 figure:nth-child(1).pick{translate:24% -6%}
+.sys .ig3 figure:nth-child(3).pick{translate:-24% -6%}
+.sys .ig3.picking figure:not(.pick)>*{opacity:.45}
+@media screen and (max-width:860px),screen and (orientation:portrait){
+ .sys .ig3 figure.pick{translate:0 0;scale:1.06}
+ .sys .ig3 figure:nth-child(1).pick{translate:24% 0}
+ .sys .ig3 figure:nth-child(3).pick{translate:-24% 0}
+}
+.sys .ig3.picking figure:not(.pick) figcaption{opacity:0}
+@media (hover:hover) and (pointer:fine){.sys .ig3:hover figure:not(:hover) figcaption{opacity:0}}
+
 #lb{position:fixed;inset:0;z-index:90;background:rgba(8,7,6,.96);display:none;overflow:auto}
 #lb.open{display:block}
 #lb.open.fit{display:flex;align-items:center;justify-content:center;padding:5vw}
@@ -1942,13 +1968,13 @@ const LYR=[["Hook", ["Under the surface, under the surface", "아무도 몰랐�
 })();
 
 /* ── 매뉴얼 카드: 터치하면 한 장 뽑기 ── */
-(()=>{ const M=$('.sys .mans'); if(!M) return;
-  const clear=()=>{ $$('.man',M).forEach(c=>c.classList.remove('pick')); M.classList.remove('picking'); };
-  M.addEventListener('click',e=>{ const c=e.target.closest('.man'); if(!c) return; if(matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+[['.sys .mans','.man'],['.sys .ig3','figure']].forEach(([sel,it])=>{ const M=$(sel); if(!M) return;
+  const clear=()=>{ $$(it,M).forEach(c=>c.classList.remove('pick')); M.classList.remove('picking'); };
+  M.addEventListener('click',e=>{ const c=e.target.closest(it); if(!c) return; if(matchMedia('(hover:hover) and (pointer:fine)').matches) return;
     const was=c.classList.contains('pick'); clear(); if(!was){ c.classList.add('pick'); M.classList.add('picking'); } e.stopPropagation(); });
-  document.addEventListener('click',e=>{ if(!e.target.closest('.sys .mans')) clear(); });
-  addEventListener('scroll',()=>{ if(M.classList.contains('picking')){ const r=M.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) clear(); } },{passive:true});
-})();
+  document.addEventListener('click',e=>{ if(!e.target.closest(sel)) clear(); });
+  addEventListener('scroll',()=>{ if(M.classList.contains('picking')){ const r=M.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight||!M.closest('.on')) clear(); } },{passive:true});
+});
 
 })();
 </script>
