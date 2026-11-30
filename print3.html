@@ -170,6 +170,10 @@
 .gp .plb3 .pi,.gp .plb3 .pf{height:auto}
 .gp .plb3 .pf img{height:min(860px,72vh);width:auto;max-height:none}
 @media screen and (max-width:860px){.gp .plb3 .pf img{height:auto;width:100%}}
+#lb:not(.fit){cursor:grab;overscroll-behavior:contain}
+#lb.drag{cursor:grabbing;user-select:none}
+#lb.drag img{pointer-events:none}
+#lb img{-webkit-user-drag:none;user-select:none}
 
 @page{size:1920px 1080px;margin:0}
 :root{--o:#ff6a13;--o2:#ff9a52;--ink:#141210;--mute:#6b645c;--line:#e3ded7;--wash:#f6f3ef;--amber:#f06a1c;--ac:#f06a1c;--ko:"Paperlogy","Pretendard",-apple-system,"Apple SD Gothic Neo",sans-serif;--num:var(--ko)}
@@ -987,11 +991,6 @@ page('cover cv4',`
  <h1 class="cv4-big">어떤 분야든,<br><u>볼 이유를 만드는</u><br>콘텐츠 PD.</h1>
  <p class="cv4-me"><b>김영훈</b>의 포트폴리오</p>`+F());
 
-// 1-1. 분야 다섯 개
-page('o fld',`
- <h2 class="fld-h"><span>어느 분야에서도,</span><b>감각은 통했습니다.</b></h2>
- <ol class="fld-g">${FLD.map(f=>`<li><p class="fld-t">${f[0]}</p><p class="fld-s">${f[1]}<br>${f[2]}<br><em>${f[3]}</em></p></li>`).join('')}</ol>`+F());
-
 // 2. 인사
 page('hello',`
  <div class="h-photo">${pic('image/profile.jpg','김영훈 프로필 사진')}</div>
@@ -1004,6 +1003,11 @@ page('hello',`
    <div><figure>${pic('number/image1.jpg')}</figure><div><b>그 감각으로 8년, <em class="pc">7개 브랜드</em>의 성장과 비주얼을 만들어 왔습니다.</b><span class="chips">${BR.map(b=>`<span>${b.short||b.n}</span>`).join('')}</span></div></div>
   </div>
  </div>`+F());
+
+// 1-1. 분야 다섯 개
+page('o fld',`
+ <h2 class="fld-h"><span>어느 분야에서도,</span><b>감각은 통했습니다.</b></h2>
+ <ol class="fld-g">${FLD.map(f=>`<li><p class="fld-t">${f[0]}</p><p class="fld-s">${f[1]}<br>${f[2]}<br><em>${f[3]}</em></p></li>`).join('')}</ol>`+F());
 
 // 2-1. 경력 한눈에 보기
 const CAREER=[
@@ -1100,7 +1104,7 @@ page('fit',`
 
 // 8. 숫자 증거
 page('o proof',`
- <header class="ph"><div><p class="k">숫자로 남은 기록</p><h2>말보다 먼저, 숫자로 남긴 기록들.</h2></div></header>
+ <header class="ph"><div><p class="k">성과</p><h2>숫자로 남은 기록들.</h2></div></header>
  <div class="pw">
   <article><div class="pv-n"><b>700<small>편+</small></b><span>지금까지 만든 롱폼 영상<small>숏폼은 세지 않았습니다</small></span></div><div class="d700">${'<i></i>'.repeat(700)}</div></article>
   <article><div class="pv-n"><b>20<small>/20</small></b><span>체대친구들 소방공무원 제자리멀리뛰기 특강<small>오프라인 특강 20회차 모두 매진, 약 150명 참가</small></span></div><div class="s20">${Array.from({length:20},(_,i)=>`<i>매진</i>`).join('')}</div></article>

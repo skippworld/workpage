@@ -290,16 +290,16 @@ h2{font-weight:800;letter-spacing:-.035em;line-height:1.08}
 .c20.done small{color:var(--ink)}
 .d700{display:grid;grid-template-columns:repeat(35,1fr);gap:2px}
 .d700 i{aspect-ratio:1;background:var(--line)}
-.pv.in .d700 i{animation:fillo .25s ease forwards;animation-delay:calc(var(--i) * 2.2ms)}
+.pv.in .d700 i{animation:fillo .25s ease forwards;animation-delay:calc(var(--i) * 3.2ms)}
 @keyframes fillo{to{background:var(--o)}}
 .s20{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .s20 i{aspect-ratio:1.25;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:clamp(12px,1vw,16px);font-weight:700;color:var(--mute);position:relative;overflow:hidden}
 .s20 i b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--o);color:#1d0e03;font-weight:800;opacity:0;transform:scale(1.5)}
-.pv.in .s20 i b{animation:stamp .32s var(--E) forwards;animation-delay:calc(350ms + var(--i) * 130ms)}
+.pv.in .s20 i b{animation:stamp .32s var(--E) forwards;animation-delay:calc(300ms + var(--i) * 105ms)}
 @keyframes stamp{to{opacity:1;transform:none}}
 .b10{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;align-items:end;height:clamp(150px,16vw,240px)}
 .b10>div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
-.b10 i{width:100%;height:0;background:var(--o);transition:height 1s var(--E);transition-delay:calc(var(--i) * 70ms)}
+.b10 i{width:100%;height:0;background:var(--o);transition:height 1.6s var(--E);transition-delay:calc(var(--i) * 100ms)}
 .b10>div:nth-child(n+4) i{background:var(--ink)}
 .pv.in .b10 i{height:var(--h)}
 .b10 b{font-size:clamp(9px,.75vw,12px);font-weight:700;color:var(--mute);white-space:nowrap}
@@ -726,7 +726,7 @@ html.lock .totop{display:none}
 .s20 i{background:rgba(255,255,255,.84)}
 .s20 i b{background:color-mix(in srgb,var(--o) 74%,transparent)}
 .s20 i b{background:color-mix(in srgb,var(--o) 64%,transparent)}
-.pv.in .s20 i{animation:s20clr .32s var(--E) forwards;animation-delay:calc(350ms + var(--i) * 130ms)}
+.pv.in .s20 i{animation:s20clr .32s var(--E) forwards;animation-delay:calc(300ms + var(--i) * 105ms)}
 @keyframes s20clr{to{background:transparent;border-color:transparent}}
 
 h1,h2,h3,.fh,.fc h3{text-wrap:balance}
@@ -1061,6 +1061,13 @@ html.lock .bgmv{display:none}
  .touch .tp2{grid-template-columns:repeat(2,minmax(0,34vw))!important;justify-content:start}
  .touch .tp3.tall{grid-template-columns:repeat(3,minmax(0,24vw))!important;justify-content:start}
  .team .org{transform:scale(.76)}
+}
+
+/* 숫자 기록: 모바일은 짧게 (약 1.2초) */
+@media screen and (max-width:860px){
+ .pv.in .d700 i{animation-delay:calc(var(--i) * 1.3ms)}
+ .pv.in .s20 i b,.pv.in .s20 i{animation-delay:calc(150ms + var(--i) * 45ms)}
+ .b10 i{transition-duration:.8s;transition-delay:calc(var(--i) * 40ms)}
 }
 
 #lb{position:fixed;inset:0;z-index:90;background:rgba(8,7,6,.96);display:none;overflow:auto}
@@ -1617,7 +1624,7 @@ scene('fit',8,800,`
 /* 숫자 증거 + 작업 보관소 + 무대 + 프로필 + 연락 (일반 스크롤) */
 const HTML3=`
 <section class="proof" id="proof">
- <header class="ph"><p class="sh-k">숫자로 남은 기록</p><h2>말보다 먼저,<br>숫자로 남긴 기록들.</h2></header>
+ <header class="ph"><p class="sh-k">성과</p><h2>숫자로 남은<br>기록들.</h2></header>
  <div class="pw">
   <article class="pv"><div class="pv-n"><b data-count="700" data-suf="편+">700편+</b><span>지금까지 만든 롱폼 영상<small>숏폼은 세지 않았습니다</small></span></div><div class="d700">${Array.from({length:700},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div></article>
   <article class="pv"><div class="pv-n"><b class="c20">20<small>/20</small></b><span>체대친구들 소방공무원 제자리멀리뛰기 특강<small>오프라인 특강 20회차 모두 매진, 약 150명 참가</small></span></div><div class="s20"><span class="s20bg">${pic('spot/oneday.png','원데이클래스 현장')}</span>${Array.from({length:20},(_,i)=>`<i style="--i:${i}">${i+1}<b>매진</b></i>`).join('')}</div></article>
@@ -1713,20 +1720,31 @@ addEventListener('resize',tick); tick();
 /* 일반 섹션: 화면에 들어오면 한 번 재생 */
 function countUp(el){
   const to=+el.dataset.count, suf=el.dataset.suf||''; if(reduce) return;
-  const t0=performance.now(), D=1300;
+  const t0=performance.now(), D=+(el.dataset.d||1300);
   (function f(t){const p=Math.min(1,(t-t0)/D), e=1-Math.pow(1-p,3); el.innerHTML=Math.round(to*e).toLocaleString('ko-KR')+suf; if(p<1) requestAnimationFrame(f);})(t0);
 }
 function count20(el){ if(reduce){ el.classList.add('done'); return; }
-  for(let i=0;i<20;i++) setTimeout(()=>{ el.innerHTML=(i+1)+'<small>/20</small>'; if(i===19) el.classList.add('done'); },350+130*i+160);
+  for(let i=0;i<20;i++) setTimeout(()=>{ el.innerHTML=(i+1)+'<small>/20</small>'; if(i===19) el.classList.add('done'); },(innerWidth<=860?150+45*i:300+105*i)+160);
   el.innerHTML='0<small>/20</small>'; }
 const io=new IntersectionObserver(es=>es.forEach(en=>{ if(!en.isIntersecting) return; const t=en.target; io.unobserve(t);
   t.classList.add('in'); $$('[data-count]',t).forEach(countUp); const c=$('.c20',t); if(c) count20(c); }),{threshold:.35});
 $$('.arch .bc,.stage,.me,.end,.ph').forEach(e=>io.observe(e));
-// 숫자 기록: 700편 → 20/20 → 280만 순서로 (모바일은 각자 보일 때)
+// 숫자 기록: 세 그래프가 동시에 카운팅, 끝날 때까지 스크롤 잠금 (모바일은 한 칸씩 보일 때마다)
+const PVM=innerWidth<=860;
+$$('.pv [data-count]').forEach(b=>b.dataset.d=PVM?1200:2500);
 const PV=$$('.pv'), pvOn=t=>{ if(t.classList.contains('in')) return; t.classList.add('in'); $$('[data-count]',t).forEach(countUp); const c=$('.c20',t); if(c) count20(c); };
+let pvLock=0;
+const PVKEYS=['ArrowDown','ArrowUp','PageDown','PageUp',' ','Home','End'];
+const pvBlock=e=>{ if(performance.now()<pvLock&&(e.type!=='keydown'||PVKEYS.includes(e.key))){ e.preventDefault(); e.stopImmediatePropagation(); } };
+['wheel','touchmove','keydown'].forEach(ev=>addEventListener(ev,pvBlock,{passive:false,capture:true}));
+const pvPlay=(box,items)=>{
+  if(reduce){ items.forEach(pvOn); return; }
+  const r=box.getBoundingClientRect(), hd=box.classList.contains('pw')?$('#proof .ph').getBoundingClientRect():r, top=Math.min(hd.top,r.top), h=r.bottom-top, y=Math.max(0,scrollY+(h<innerHeight-40?top-(innerHeight-h)/2:r.top-Math.max(0,(innerHeight-r.height)/2)));
+  const mob=innerWidth<=860, a=mob?350:600; pvLock=performance.now()+a+(mob?900:2900); scrollTo({top:y,behavior:'smooth'});
+  setTimeout(()=>items.forEach(pvOn),a);
+};
 const pio=new IntersectionObserver(es=>es.forEach(en=>{ if(!en.isIntersecting) return; pio.unobserve(en.target);
-  if(en.target.classList.contains('pw')){ pvOn(PV[0]); setTimeout(()=>pvOn(PV[1]),reduce?0:2000); setTimeout(()=>pvOn(PV[2]),reduce?0:2000+3500); }
-  else pvOn(en.target); }),{threshold:.35});
+  if(en.target.classList.contains('pw')) pvPlay(en.target,PV); else pvPlay(en.target,[en.target]); }),{threshold:.5});
 if(innerWidth>860) pio.observe($('.pw')); else PV.forEach(e=>pio.observe(e));
 const vio=new IntersectionObserver(es=>es.forEach(en=>{ const v=en.target; if(en.isIntersecting&&!v.closest('.only:not(.on)')) play(v); else v.pause(); }),{threshold:.2});
 $$('video[data-auto]').forEach(v=>vio.observe(v));
@@ -1888,13 +1906,16 @@ const LYR=[["Hook", ["Under the surface, under the surface", "아무도 몰랐�
   const vol=v=>{ if(gain) gain.gain.value=v; else au.volume=v; };
   const getVol=()=>gain?gain.gain.value:au.volume;
   const V=$('#bgmv'), VR=$('input',V), VO=$('output',V); let vT=0, dT=0;
-  const hideVolLater=()=>{ clearTimeout(vT); vT=setTimeout(()=>{ if(!V.matches(':hover')&&!V.contains(document.activeElement)) V.classList.remove('show'); else hideVolLater(); },3500); };
+  const HOV=()=>matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const hideVolLater=()=>{ clearTimeout(vT); const d=HOV()?250:3500; vT=setTimeout(()=>{ const keep=V.matches(':hover')||B.matches(':hover')||(!HOV()&&V.contains(document.activeElement)); if(!keep) V.classList.remove('show'); else if(!HOV()) hideVolLater(); },d); };
   const showVol=()=>{ if(!on) return; V.classList.add('show'); hideVolLater(); };
-  const wake=()=>{ S.classList.remove('dim'); clearTimeout(dT); dT=setTimeout(()=>{ if(!S.matches(':hover')) S.classList.add('dim'); },innerWidth<=860||matchMedia('(orientation:portrait)').matches?4000:10000); };
+  const wake=()=>{ S.classList.remove('dim'); clearTimeout(dT); dT=setTimeout(()=>{ if(!S.matches(':hover')) S.classList.add('dim'); },innerWidth<=860||matchMedia('(orientation:portrait)').matches?2500:4000); };
   VR.addEventListener('input',()=>{ level=VR.value/100; VO.textContent=VR.value; V.classList.toggle('mute',level===0); cancelAnimationFrame(fr); if(au&&on) vol(level); hideVolLater(); });
   ['pointerdown','focus','keydown'].forEach(ev=>VR.addEventListener(ev,hideVolLater));
   V.addEventListener('pointerleave',hideVolLater);
-  B.addEventListener('pointerenter',()=>{ if(on&&matchMedia('(hover:hover)').matches) showVol(); });
+  B.addEventListener('pointerenter',()=>{ if(on&&HOV()) showVol(); });
+  B.addEventListener('pointerleave',()=>{ if(HOV()) hideVolLater(); });
+  V.addEventListener('pointerenter',()=>{ if(on&&HOV()){ clearTimeout(vT); V.classList.add('show'); } });
   S.addEventListener('pointerenter',()=>{ S.classList.remove('dim'); clearTimeout(dT); });
   S.addEventListener('pointerleave',wake);
   const fade=(to,done)=>{ cancelAnimationFrame(fr); const from=getVol(), t0=performance.now(), d=900;
